@@ -1,0 +1,75 @@
+seed: 42
+device: auto
+run_dir: results/default
+data:
+  dataset: synthetic
+  window_length: 100
+  stride: 10
+  temporal_context: 16
+  label_alignment: endpoint
+  validation_ratio: 0.2
+  train_points: 1200
+  val_points: 400
+  test_points: 500
+  num_nodes: 8
+graph:
+  add_self_loops: true
+  normalization: incoming_row
+  relation_weighting: softmax
+gcae:
+  num_layers: 2
+  d_obs: 32
+  d_hidden: 64
+  d_graph: 16
+  layer_embedding_dim: 8
+  category_embedding_dim: 8
+  adjustability_embedding_dim: 4
+  dropout: 0.1
+  lambda_sem: 1.0
+  ablation: full
+temporal:
+  d_model: 128
+  num_layers: 2
+  num_heads: 4
+  dim_feedforward: 256
+  z1_dim: 32
+  z2_dim: 16
+  beta1: 1.0
+  beta2: 1.0
+  lambda_pred: 1.0
+  lambda_hvae: 1.0
+spectral:
+  num_regimes: 3
+  dominant_frequencies: 30
+  lambda_c: 1.0
+  lambda_r: 1.0
+  lambda_time_recon: 1.0
+  lambda_complex_recon: 0.1
+  min_regime_samples: 2
+  small_regime_action: reduce
+fusion:
+  alpha: 0.1
+  gamma: 0.5
+  calibration_mode: fixed
+  threshold_quantile: 0.995
+  covariance_epsilon: 1.0e-5
+training:
+  optimizer: adam
+  learning_rate: 1.0e-4
+  batch_size: 64
+  weight_decay: 0.0
+  max_epochs_gcae: 100
+  max_epochs_temporal: 100
+  max_epochs_spectral: 100
+  patience: 10
+  gradient_clip_norm: 5.0
+  amp: true
+diagnosis:
+  top_k_nodes: 10
+  top_k_edges: 20
+  top_k_paths: 5
+  max_path_length: 5
+  use_calibrated_scores: true
+evaluation:
+  point_adjustment: false
+  event_metrics: true

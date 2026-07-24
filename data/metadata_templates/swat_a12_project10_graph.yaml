@@ -1,0 +1,247 @@
+relation_names: [causal, explicit, implicit]
+nodes:
+- {name: P1_STATE, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: LIT 101, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: FIT 101, layer: Transport, category: throughput, adjustability: non_adjustable}
+- {name: MV 101, layer: Transport, category: scheduling, adjustability: adjustable}
+- {name: P101 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: P2_STATE, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: FIT 201, layer: Transport, category: throughput, adjustability: non_adjustable}
+- {name: AIT 201, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: AIT 202, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: AIT 203, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: MV 201, layer: Transport, category: scheduling, adjustability: adjustable}
+- {name: P201 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: P202 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: P203 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: P204 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: P205 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: P206 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: P207 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: P208 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: LSLL 203, layer: Transport, category: protocol_metric, adjustability: non_adjustable}
+- {name: P3_STATE, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: AIT 301, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: AIT 302, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: AIT 303, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: LIT 301, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: FIT 301, layer: Transport, category: throughput, adjustability: non_adjustable}
+- {name: DPIT 301, layer: Transport, category: power, adjustability: non_adjustable}
+- {name: MV 302, layer: Transport, category: scheduling, adjustability: adjustable}
+- {name: MV 304, layer: Transport, category: scheduling, adjustability: adjustable}
+- {name: P301 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: P4_STATE, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: LIT 401, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: FIT 401, layer: Transport, category: throughput, adjustability: non_adjustable}
+- {name: AIT 402, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: P401 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: P403 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: UV401, layer: Transport, category: scheduling, adjustability: adjustable}
+- {name: P5_STATE, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: FIT 501, layer: Transport, category: throughput, adjustability: non_adjustable}
+- {name: FIT 502, layer: Transport, category: throughput, adjustability: non_adjustable}
+- {name: FIT 503, layer: Transport, category: throughput, adjustability: non_adjustable}
+- {name: FIT 504, layer: Transport, category: throughput, adjustability: non_adjustable}
+- {name: AIT 501, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: AIT 502, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: AIT 503, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: AIT 504, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: PIT 501, layer: Transport, category: power, adjustability: non_adjustable}
+- {name: PIT 502, layer: Transport, category: power, adjustability: non_adjustable}
+- {name: PIT 503, layer: Transport, category: power, adjustability: non_adjustable}
+- {name: P501 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: P501 Speed, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: MV 501, layer: Transport, category: scheduling, adjustability: adjustable}
+- {name: MV 502, layer: Transport, category: scheduling, adjustability: adjustable}
+- {name: MV 503, layer: Transport, category: scheduling, adjustability: adjustable}
+- {name: MV 504, layer: Transport, category: scheduling, adjustability: adjustable}
+- {name: P6_STATE, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: LIT 601, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: LIT 602, layer: Transport, category: other, adjustability: non_adjustable}
+- {name: FIT 601, layer: Transport, category: throughput, adjustability: non_adjustable}
+- {name: FIT 602, layer: Transport, category: throughput, adjustability: non_adjustable}
+- {name: P601 Status, layer: Transport, category: scheduling, adjustability: unknown}
+- {name: LSH 601, layer: Transport, category: protocol_metric, adjustability: non_adjustable}
+- {name: LSL 601, layer: Transport, category: protocol_metric, adjustability: non_adjustable}
+edges:
+- {source: MV 101, target: FIT 101, type: causal}
+- {source: FIT 101, target: LIT 101, type: causal}
+- {source: LIT 101, target: P1_STATE, type: explicit}
+- {source: P1_STATE, target: P101 Status, type: explicit}
+- {source: P101 Status, target: FIT 201, type: causal}
+- {source: FIT 201, target: AIT 201, type: causal}
+- {source: FIT 201, target: AIT 202, type: causal}
+- {source: FIT 201, target: AIT 203, type: causal}
+- {source: P203 Status, target: FIT 201, type: explicit}
+- {source: P205 Status, target: FIT 201, type: explicit}
+- {source: FIT 201, target: FIT 301, type: causal}
+- {source: FIT 301, target: DPIT 301, type: causal}
+- {source: FIT 301, target: LIT 301, type: causal}
+- {source: FIT 301, target: AIT 301, type: causal}
+- {source: FIT 301, target: AIT 302, type: causal}
+- {source: FIT 301, target: AIT 303, type: causal}
+- {source: LIT 301, target: P3_STATE, type: explicit}
+- {source: P3_STATE, target: P301 Status, type: explicit}
+- {source: P301 Status, target: FIT 301, type: explicit}
+- {source: MV 302, target: FIT 301, type: explicit}
+- {source: MV 304, target: FIT 301, type: explicit}
+- {source: AIT 301, target: AIT 402, type: causal}
+- {source: FIT 301, target: FIT 401, type: causal}
+- {source: LIT 301, target: LIT 401, type: causal}
+- {source: FIT 401, target: FIT 501, type: causal}
+- {source: FIT 401, target: UV401, type: explicit}
+- {source: FIT 401, target: FIT 502, type: causal}
+- {source: FIT 401, target: FIT 503, type: causal}
+- {source: FIT 401, target: FIT 504, type: causal}
+- {source: FIT 401, target: PIT 501, type: causal}
+- {source: FIT 401, target: PIT 502, type: causal}
+- {source: FIT 401, target: PIT 503, type: causal}
+- {source: FIT 401, target: AIT 501, type: causal}
+- {source: FIT 401, target: AIT 502, type: causal}
+- {source: FIT 401, target: AIT 503, type: causal}
+- {source: FIT 401, target: AIT 504, type: causal}
+- {source: FIT 503, target: FIT 601, type: causal}
+- {source: FIT 504, target: FIT 601, type: causal}
+- {source: MV 501, target: FIT 501, type: explicit}
+- {source: MV 501, target: FIT 502, type: explicit}
+- {source: P601 Status, target: FIT 601, type: explicit}
+- {source: PIT 503, target: FIT 601, type: explicit}
+- {source: P1_STATE, target: PIT 503, type: implicit}
+- {source: P1_STATE, target: PIT 501, type: implicit}
+- {source: P1_STATE, target: FIT 503, type: implicit}
+- {source: LIT 101, target: FIT 201, type: implicit}
+- {source: LIT 101, target: P203 Status, type: implicit}
+- {source: LIT 101, target: P201 Status, type: implicit}
+- {source: FIT 101, target: MV 101, type: implicit}
+- {source: P101 Status, target: FIT 201, type: implicit}
+- {source: P101 Status, target: P203 Status, type: implicit}
+- {source: P101 Status, target: P201 Status, type: implicit}
+- {source: P2_STATE, target: P6_STATE, type: implicit}
+- {source: P2_STATE, target: P4_STATE, type: implicit}
+- {source: P2_STATE, target: P401 Status, type: implicit}
+- {source: FIT 201, target: P203 Status, type: implicit}
+- {source: FIT 201, target: P201 Status, type: implicit}
+- {source: FIT 201, target: MV 201, type: implicit}
+- {source: AIT 201, target: AIT 202, type: implicit}
+- {source: AIT 201, target: LIT 601, type: implicit}
+- {source: AIT 202, target: LIT 601, type: implicit}
+- {source: AIT 203, target: AIT 302, type: implicit}
+- {source: AIT 203, target: AIT 504, type: implicit}
+- {source: MV 201, target: P101 Status, type: implicit}
+- {source: MV 201, target: P201 Status, type: implicit}
+- {source: MV 201, target: P203 Status, type: implicit}
+- {source: P201 Status, target: P203 Status, type: implicit}
+- {source: P201 Status, target: P205 Status, type: implicit}
+- {source: P202 Status, target: P204 Status, type: implicit}
+- {source: P202 Status, target: P208 Status, type: implicit}
+- {source: P202 Status, target: P207 Status, type: implicit}
+- {source: P203 Status, target: P205 Status, type: implicit}
+- {source: P204 Status, target: P208 Status, type: implicit}
+- {source: P204 Status, target: P207 Status, type: implicit}
+- {source: P204 Status, target: P206 Status, type: implicit}
+- {source: P205 Status, target: FIT 201, type: implicit}
+- {source: P205 Status, target: P101 Status, type: implicit}
+- {source: P205 Status, target: MV 201, type: implicit}
+- {source: P206 Status, target: P208 Status, type: implicit}
+- {source: P206 Status, target: P207 Status, type: implicit}
+- {source: P206 Status, target: P202 Status, type: implicit}
+- {source: P207 Status, target: P208 Status, type: implicit}
+- {source: P207 Status, target: LSLL 203, type: implicit}
+- {source: P208 Status, target: LSLL 203, type: implicit}
+- {source: LSLL 203, target: P206 Status, type: implicit}
+- {source: LSLL 203, target: P204 Status, type: implicit}
+- {source: LSLL 203, target: P202 Status, type: implicit}
+- {source: P3_STATE, target: P301 Status, type: implicit}
+- {source: P3_STATE, target: FIT 301, type: implicit}
+- {source: P3_STATE, target: DPIT 301, type: implicit}
+- {source: AIT 301, target: AIT 502, type: implicit}
+- {source: AIT 301, target: AIT 402, type: implicit}
+- {source: AIT 301, target: FIT 501, type: implicit}
+- {source: AIT 302, target: AIT 301, type: implicit}
+- {source: AIT 302, target: AIT 502, type: implicit}
+- {source: AIT 302, target: FIT 501, type: implicit}
+- {source: AIT 303, target: AIT 301, type: implicit}
+- {source: AIT 303, target: AIT 502, type: implicit}
+- {source: AIT 303, target: AIT 402, type: implicit}
+- {source: LIT 301, target: MV 502, type: implicit}
+- {source: LIT 301, target: P5_STATE, type: implicit}
+- {source: LIT 301, target: MV 501, type: implicit}
+- {source: FIT 301, target: P301 Status, type: implicit}
+- {source: FIT 301, target: MV 302, type: implicit}
+- {source: FIT 301, target: DPIT 301, type: implicit}
+- {source: DPIT 301, target: MV 302, type: implicit}
+- {source: DPIT 301, target: P301 Status, type: implicit}
+- {source: MV 302, target: P301 Status, type: implicit}
+- {source: MV 302, target: P3_STATE, type: implicit}
+- {source: P4_STATE, target: P401 Status, type: implicit}
+- {source: P4_STATE, target: UV401, type: implicit}
+- {source: P4_STATE, target: P403 Status, type: implicit}
+- {source: FIT 401, target: FIT 501, type: implicit}
+- {source: FIT 401, target: AIT 402, type: implicit}
+- {source: FIT 401, target: AIT 502, type: implicit}
+- {source: AIT 402, target: AIT 502, type: implicit}
+- {source: AIT 402, target: AIT 501, type: implicit}
+- {source: AIT 402, target: FIT 501, type: implicit}
+- {source: P401 Status, target: UV401, type: implicit}
+- {source: P401 Status, target: P403 Status, type: implicit}
+- {source: P401 Status, target: P6_STATE, type: implicit}
+- {source: P403 Status, target: UV401, type: implicit}
+- {source: P403 Status, target: P6_STATE, type: implicit}
+- {source: P403 Status, target: P2_STATE, type: implicit}
+- {source: UV401, target: P6_STATE, type: implicit}
+- {source: UV401, target: P2_STATE, type: implicit}
+- {source: UV401, target: P5_STATE, type: implicit}
+- {source: P5_STATE, target: P501 Speed, type: implicit}
+- {source: P5_STATE, target: P501 Status, type: implicit}
+- {source: P5_STATE, target: MV 501, type: implicit}
+- {source: FIT 501, target: AIT 502, type: implicit}
+- {source: FIT 501, target: AIT 501, type: implicit}
+- {source: FIT 501, target: MV 502, type: implicit}
+- {source: FIT 502, target: P5_STATE, type: implicit}
+- {source: FIT 502, target: P401 Status, type: implicit}
+- {source: FIT 502, target: P4_STATE, type: implicit}
+- {source: FIT 503, target: PIT 503, type: implicit}
+- {source: FIT 503, target: PIT 501, type: implicit}
+- {source: FIT 503, target: P403 Status, type: implicit}
+- {source: FIT 504, target: P403 Status, type: implicit}
+- {source: FIT 504, target: UV401, type: implicit}
+- {source: FIT 504, target: P4_STATE, type: implicit}
+- {source: AIT 501, target: AIT 502, type: implicit}
+- {source: AIT 501, target: P5_STATE, type: implicit}
+- {source: AIT 501, target: P501 Speed, type: implicit}
+- {source: AIT 502, target: AIT 503, type: implicit}
+- {source: AIT 502, target: MV 502, type: implicit}
+- {source: AIT 502, target: MV 501, type: implicit}
+- {source: AIT 503, target: AIT 402, type: implicit}
+- {source: AIT 503, target: AIT 301, type: implicit}
+- {source: AIT 503, target: AIT 501, type: implicit}
+- {source: AIT 504, target: MV 502, type: implicit}
+- {source: AIT 504, target: MV 501, type: implicit}
+- {source: AIT 504, target: P5_STATE, type: implicit}
+- {source: PIT 501, target: PIT 503, type: implicit}
+- {source: PIT 501, target: P403 Status, type: implicit}
+- {source: PIT 501, target: UV401, type: implicit}
+- {source: PIT 503, target: P403 Status, type: implicit}
+- {source: PIT 503, target: UV401, type: implicit}
+- {source: PIT 503, target: P4_STATE, type: implicit}
+- {source: P501 Status, target: P501 Speed, type: implicit}
+- {source: P501 Status, target: MV 501, type: implicit}
+- {source: P501 Status, target: MV 502, type: implicit}
+- {source: P501 Speed, target: MV 501, type: implicit}
+- {source: P501 Speed, target: MV 502, type: implicit}
+- {source: P501 Speed, target: P403 Status, type: implicit}
+- {source: MV 501, target: MV 502, type: implicit}
+- {source: MV 501, target: P403 Status, type: implicit}
+- {source: MV 501, target: UV401, type: implicit}
+- {source: MV 502, target: P5_STATE, type: implicit}
+- {source: MV 502, target: P403 Status, type: implicit}
+- {source: MV 502, target: UV401, type: implicit}
+- {source: MV 503, target: MV 504, type: implicit}
+- {source: P6_STATE, target: P4_STATE, type: implicit}
+- {source: P6_STATE, target: P5_STATE, type: implicit}
+- {source: P6_STATE, target: P501 Speed, type: implicit}
+- {source: LIT 601, target: LSH 601, type: implicit}
+- {source: LIT 602, target: P501 Speed, type: implicit}
+- {source: LIT 602, target: P501 Status, type: implicit}
+- {source: LIT 602, target: P5_STATE, type: implicit}
+- {source: FIT 602, target: P601 Status, type: implicit}

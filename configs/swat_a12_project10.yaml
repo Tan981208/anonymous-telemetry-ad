@@ -1,0 +1,46 @@
+include: base.yaml
+run_dir: results/swat_a12_project10
+device: auto
+data:
+  dataset: swat
+  dataset_id: swat_a12_project10
+  data_path: data/public/swat_a12/swat2026_a12.csv
+  graph_path: data/metadata_templates/swat_a12_project10_graph.yaml
+  feature_columns: [P1_STATE, LIT 101, FIT 101, MV 101, P101 Status, P102 Status, P2_STATE, FIT 201, AIT 201, AIT 202, AIT 203, MV 201, P201 Status, P202 Status, P203 Status, P204 Status, P205 Status, P206 Status, P207 Status, P208 Status, LS 201, LS 202, LSL 203, LSLL 203, P3_STATE, AIT 301, AIT 302, AIT 303, LIT 301, FIT 301, DPIT 301, MV 301, MV 302, MV 303, MV 304, P301 Status, P302 Status, PSH 301, DPSH 301, P4_STATE, LIT 401, FIT 401, AIT 401, AIT 402, P401 Status, P402 Status, P403 Status, P404 Status, UV401, LS 401, P5_STATE, FIT 501, FIT 502, FIT 503, FIT 504, AIT 501, AIT 502, AIT 503, AIT 504, PIT 501, PIT 502, PIT 503, P501 Status]
+  label_column: label
+  time_column: t_stamp
+  train_row_start: 0
+  train_row_end: 10800
+  test_row_start: 10800
+  test_row_end: 28860
+  validation_ratio: 0.2
+  window_length: 100
+  stride: 10
+  temporal_context: 16
+  label_alignment: endpoint
+training:
+  max_epochs_gcae: 30
+  max_epochs_temporal: 30
+  max_epochs_spectral: 30
+  batch_size: 64
+  learning_rate: 1.0e-4
+gcae:
+  d_obs: 32
+  d_hidden: 64
+  d_graph: 16
+  lambda_sem: 1.0
+  ablation: full
+temporal:
+  d_model: 128
+  num_layers: 2
+  num_heads: 4
+  dim_feedforward: 256
+  z1_dim: 32
+  z2_dim: 16
+spectral:
+  num_regimes: 3
+  dominant_frequencies: 30
+fusion:
+  alpha: 0.1
+  gamma: 0.5
+  threshold_quantile: 0.995

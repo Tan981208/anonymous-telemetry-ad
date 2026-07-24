@@ -1,0 +1,39 @@
+include: base.yaml
+run_dir: results/smd_machine_1_1
+device: auto
+data:
+  dataset: smd
+  data_root: data/public/smd/ServerMachineDataset
+  machine_id: machine-1-1
+  graph_path: data/metadata_templates/smd_38_no_edge_graph.yaml
+  validation_ratio: 0.2
+  window_length: 100
+  stride: 10
+  temporal_context: 16
+  label_alignment: endpoint
+training:
+  max_epochs_gcae: 100
+  max_epochs_temporal: 100
+  max_epochs_spectral: 100
+  batch_size: 64
+  learning_rate: 1.0e-4
+gcae:
+  d_obs: 32
+  d_hidden: 64
+  d_graph: 16
+  lambda_sem: 0.0
+  ablation: homogeneous_gcae
+temporal:
+  d_model: 128
+  num_layers: 2
+  num_heads: 4
+  dim_feedforward: 256
+  z1_dim: 32
+  z2_dim: 16
+spectral:
+  num_regimes: 3
+  dominant_frequencies: 30
+fusion:
+  alpha: 0.1
+  gamma: 0.5
+  threshold_quantile: 0.995

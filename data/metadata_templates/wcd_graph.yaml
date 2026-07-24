@@ -1,0 +1,6 @@
+﻿relation_names: [causal, explicit, implicit]
+nodes:
+  - {name: example_metric_0, layer: Transport, category: protocol_metric, adjustability: unknown}
+  - {name: example_metric_1, layer: MAC, category: throughput, adjustability: adjustable}
+edges:
+  - {source: example_metric_0, target: example_metric_1, type: implicit}

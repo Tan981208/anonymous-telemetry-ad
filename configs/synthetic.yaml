@@ -1,0 +1,28 @@
+include: base.yaml
+run_dir: results/synthetic_smoke
+data:
+  dataset: synthetic
+  train_points: 320
+  val_points: 180
+  test_points: 220
+  num_nodes: 6
+  window_length: 32
+  stride: 4
+  temporal_context: 6
+training:
+  max_epochs_gcae: 2
+  max_epochs_temporal: 2
+  max_epochs_spectral: 2
+  batch_size: 16
+gcae:
+  d_obs: 16
+  d_hidden: 24
+  d_graph: 8
+temporal:
+  d_model: 32
+  dim_feedforward: 64
+  z1_dim: 8
+  z2_dim: 4
+spectral:
+  num_regimes: 2
+  dominant_frequencies: 30

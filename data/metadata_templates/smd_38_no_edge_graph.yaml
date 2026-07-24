@@ -1,0 +1,41 @@
+relation_names: [causal, explicit, implicit]
+nodes:
+- {name: metric_0, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_1, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_2, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_3, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_4, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_5, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_6, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_7, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_8, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_9, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_10, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_11, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_12, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_13, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_14, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_15, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_16, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_17, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_18, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_19, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_20, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_21, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_22, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_23, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_24, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_25, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_26, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_27, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_28, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_29, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_30, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_31, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_32, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_33, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_34, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_35, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_36, layer: Transport, category: other, adjustability: unknown}
+- {name: metric_37, layer: Transport, category: other, adjustability: unknown}
+edges:

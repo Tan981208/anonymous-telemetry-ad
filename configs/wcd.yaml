@@ -1,0 +1,9 @@
+﻿include: base.yaml
+run_dir: results/wcd
+data:
+  dataset: wcd
+  train_path: null
+  val_path: null
+  test_path: null
+  label_path: null
+  graph_path: data/metadata_templates/wcd_graph.yaml
